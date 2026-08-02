@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+  <div class="app-container">
+    <header>
+      <div class="header-top">
+        <h1>🌤️ SkySense</h1>
+        <!-- Dark Mode Toggle Button -->
+        <button id="themeToggleBtn" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Search Section -->
+    <div class="search-box">
+      <input 
+        type="text" 
+        id="cityInput" 
+        placeholder="Type a city or kasi name..." 
+        autocomplete="off" 
+        list="citySuggestions"
+      >
+      <!-- Autocomplete Dropdown List -->
+      <datalist id="citySuggestions"></datalist>
+
+      <button id="searchBtn">Search</button>
+      <!-- GPS Location Button -->
+      <button id="locationBtn" title="Use My Location">📍</button>
+    </div>
+
+    <!-- Loading & Error Indicators -->
+    <div id="loading" class="hidden">Fetching weather data...</div>
+    <div id="errorMsg" class="hidden"></div>
+
+    <!-- Main Weather Display -->
+    <main id="weatherDisplay" class="weather-card hidden">
+      <div class="weather-header">
+        <h2 id="cityName">--</h2>
+        <p id="localTime">--</p>
+      </div>
+
+      <div class="weather-main">
+        <img id="weatherIcon" src="" alt="Weather Condition Icon">
+        <div class="temp-group">
+          <span id="temperature">--</span>
+          <span class="unit">°C</span>
+        </div>
+        <p id="weatherCondition">--</p>
+      </div>
+
+      <div class="weather-details">
+        <div class="detail-item">
+          <span>💧 Humidity</span>
+          <strong id="humidity">--%</strong>
+        </div>
+        <div class="detail-item">
+          <span>🌬️ Wind Speed</span>
+          <strong id="windSpeed">-- m/s</strong>
+        </div>
+      </div>
+    </main>
+
+    <!-- 5-Day Forecast Section -->
+    <section id="forecastSection" class="forecast-container hidden">
+      <h3>5-Day Forecast</h3>
+      <div id="forecastGrid" class="forecast-grid"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
