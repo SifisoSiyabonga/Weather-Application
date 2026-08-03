@@ -49,7 +49,7 @@ cityInput.addEventListener("input", async () => {
   }
 
   try {
-    const res = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${query},ZA&limit=5&appid=${API_KEY}`);
+    const res = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${query}&limit=5&appid=${API_KEY}`);
     const data = await res.json();
     
     suggestionsBox.innerHTML = "";
@@ -69,18 +69,35 @@ cityInput.addEventListener("input", async () => {
   }
 });
 
-// GPS Location with Loading Indicator
+// GPS Location with High Accuracy Settings
 locationBtn.addEventListener("click", () => {
+  suggestionsBox.innerHTML = "";
+
   if (navigator.geolocation) {
-    // Reveal display and show loading message immediately
     weatherDisplay.classList.remove("hidden");
-    document.getElementById("weather-description").textContent = "⏳ Fetching weather data...";
+    document.getElementById("weather-description").textContent = "⏳ Fetching precise location...";
 
     navigator.geolocation.getCurrentPosition(
-      (pos) => fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude),
+      (pos) => {
+        fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude);
+      },
       (err) => {
-        alert("Unable to retrieve location.");
+        console.error("Geolocation error:", err);
+        let errorMsg = "Unable to retrieve location.";
+        if (err.code === err.PERMISSION_DENIED) {
+          errorMsg = "Location access was denied. Please check browser permissions.";
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          errorMsg = "Location information is unavailable.";
+        } else if (err.code === err.TIMEOUT) {
+          errorMsg = "Location request timed out.";
+        }
+        alert(errorMsg);
         document.getElementById("weather-description").textContent = "";
+      },
+      {
+        enableHighAccuracy: true, // Uses GPS hardware if available
+        timeout: 10000,           // Wait up to 10 seconds for precise fix
+        maximumAge: 0             // Always request real-time location
       }
     );
   } else {
@@ -104,12 +121,49 @@ async function handleSearch(query) {
 
 async function fetchWeatherByCoords(lat, lon, overrideName = null) {
   try {
+    // 1. Fetch current weather data from OpenWeather
     const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`);
     const data = await res.json();
-    if (overrideName) data.name = overrideName;
+
+    // 2. Resolve exact kasi/suburb using OpenStreetMap (No API Key Required)
+    if (overrideName) {
+      data.name = overrideName;
+    } else {
+      try {
+        const geoRes = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&addressdetails=1`,
+          {
+            headers: {
+              "User-Agent": "WeatherApp/1.0"
+            }
+          }
+        );
+        const geoData = await geoRes.json();
+
+        if (geoData && geoData.address) {
+          const addr = geoData.address;
+          // Look specifically for South African kasi / township / suburb names
+          const localName = 
+            addr.suburb || 
+            addr.township || 
+            addr.neighbourhood || 
+            addr.residential || 
+            addr.town || 
+            addr.city;
+
+          if (localName) {
+            data.name = localName;
+          }
+        }
+      } catch (geoErr) {
+        console.warn("Could not fetch exact kasi name, falling back to weather station name.", geoErr);
+      }
+    }
+
     renderWeather(data);
     fetchForecast(lat, lon);
   } catch (err) {
+    console.error("Error fetching weather by coords:", err);
     alert("Error fetching weather data.");
   }
 }
