@@ -1,63 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weather Application</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body class="default-bg">
-  <div class="app-container">
-    <header class="app-header">
-      <h1>🌤️SkySense</h1>
-      <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">🌙</button>
-    </header>
-
-    <main>
-      <div class="search-box">
-        <input 
-          type="text" 
-          id="city-input" 
-          placeholder="Search city or kasi..." 
-          autocomplete="off"
-        >
-        <button id="search-btn">Search</button>
-        <button id="location-btn" title="Use My Location" aria-label="Use My Location">📍</button>
-        <div id="suggestions" class="suggestions-dropdown"></div>
-      </div>
-
-      <div id="weather-display" class="weather-display hidden">
-        <div class="location-time">
-          <h2 id="city-name">--</h2>
-          <p id="local-clock" class="clock">--:--:--</p>
-        </div>
-
-        <div class="current-weather">
-          <div class="temp-group">
-            <span id="temperature">--</span><span class="unit">°C</span>
-          </div>
-          <p id="weather-description">--</p>
-        </div>
-
-        <div class="details-grid">
-          <div class="detail-card">
-            <span>Humidity</span>
-            <strong id="humidity">--%</strong>
-          </div>
-          <div class="detail-card">
-            <span>Wind Speed</span>
-            <strong id="wind-speed">-- m/s</strong>
-          </div>
-        </div>
-
-        <div class="forecast-section">
-          <h3>5-Day Forecast</h3>
-          <div id="forecast-list" class="forecast-list"></div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SkySense: weather you can plan your day around</title>
+    <meta name="description" content="Weather for South Africa and the world, with the best hours for your washing, your braai and your run." />
+    <meta name="theme-color" content="#14507f" />
+    <meta property="og:title" content="SkySense" />
+    <meta property="og:description" content="Weather you can plan your day around." />
+    <link rel="icon" type="image/png" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>SkySense needs JavaScript to load the weather.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
