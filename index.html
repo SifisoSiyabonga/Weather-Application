@@ -60,11 +60,12 @@
         </div>
       </div>
     </main>
+
+    <button id="install-btn" class="install-btn" type="button" hidden>📲 Install app</button>
+    <p id="install-help" class="install-help" role="status" hidden></p>
   </div>
 
   <script src="js/script.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-  </script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

@@ -1,10 +1,11 @@
 // Saves the app's own files so it can be installed and still opens without internet.
 // Weather is never saved, so it is always up to date.
-const CACHE = 'skysense-app-v1';
+const CACHE = 'skysense-app-v2';
 const FILES = [
   './',
   'css/style.css',
   'js/script.js',
+  'js/pwa.js',
   'manifest.json',
   'images/icons/icon-192.png',
   'images/icons/favicon-32.png',

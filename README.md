@@ -25,7 +25,7 @@ A simple weather app that shows the weather now and a 5-day forecast for any cit
 
 ## Install it
 
-- **Android or computer (Chrome or Edge):** open the live app, then choose **Install** from the browser menu or address bar.
+- **Android or computer (Chrome or Edge):** open the live app and press **📲 Install app**.
 - **iPhone:** open the live app in Safari, then **Share → Add to Home Screen**.
 
 The app opens without internet, but it needs a connection to load the weather.
@@ -44,6 +44,7 @@ Then open `index.html` in your browser. To use your own free OpenWeather key, ch
 index.html       The page
 css/style.css    The design
 js/script.js     How the app works
+js/pwa.js        The Install button
 manifest.json    The app's name and icons, used when installing
 sw.js            Lets the app be installed and open offline
 images/          The app icons and the picture in this README
