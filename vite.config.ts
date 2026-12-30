@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'SkySense',
         short_name: 'SkySense',
-        description: 'Weather you can plan your day around.',
+        description: 'Weather for any city, town, kasi or province.',
         start_url: base,
         scope: base,
         display: 'standalone',

@@ -56,12 +56,12 @@ export function SearchBox({ onSelect }: { onSelect: (place: Place) => void }) {
       <input
         type="text"
         role="combobox"
-        aria-label="Search for a city, town or kasi"
+        aria-label="Search for a city, town, kasi or province"
         aria-expanded={showList}
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={showList ? `${listId}-${active}` : undefined}
-        placeholder="City, town or kasi"
+        placeholder="City, town, kasi or province"
         autoComplete="off"
         enterKeyHint="search"
         value={text}

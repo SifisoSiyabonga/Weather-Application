@@ -2,26 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { toForecast } from '../api/forecast';
 import { forecastResponse } from '../test/fixtures';
 import { describe as describeCode, iconFor, skyFor } from './conditions';
-import { chartHours, hoursOfDay, nextStorm } from './forecast';
-import { airLevel, clockTime, compass, dayName, temperature, uvLevel } from './format';
+import { findProvinces } from './provinces';
+import { clockTime, dayName, temperature } from './format';
 
 describe('format', () => {
-  it('converts and rounds temperatures', () => {
-    expect(temperature(24.4, 'C')).toBe('24°');
-    expect(temperature(100, 'F')).toBe('212°');
-    expect(temperature(-0.3, 'C')).toBe('0°');
+  it('rounds temperatures and never shows -0', () => {
+    expect([24.4, 24.5, -0.3, -3.6].map(temperature)).toEqual(['24°', '25°', '0°', '-4°']);
   });
 
-  it('names days', () => {
+  it('names days and reads times', () => {
     expect(dayName('2026-12-30', '2026-12-30')).toBe('Today');
-    expect(dayName('2026-12-31', '2026-12-30', 'long')).toBe('Thursday');
-  });
-
-  it('reads times, wind directions and levels', () => {
+    expect(dayName('2026-12-31', '2026-12-30')).toBe('Thursday');
     expect(clockTime('2026-12-30T05:17')).toBe('05:17');
-    expect([0, 90, 211, 359].map(compass)).toEqual(['N', 'E', 'SW', 'N']);
-    expect([1, 5, 7, 10, 12].map(uvLevel)).toEqual(['Low', 'Moderate', 'High', 'Very high', 'Extreme']);
-    expect([10, 121].map(airLevel)).toEqual(['Good', 'Extremely poor']);
   });
 });
 
@@ -41,33 +33,23 @@ describe('conditions', () => {
   });
 });
 
-describe('forecast hours', () => {
-  const forecast = toForecast(forecastResponse());
-
-  it('leaves out hours that have passed today', () => {
-    expect(hoursOfDay(forecast, '2026-12-30')[0]?.time).toBe('2026-12-30T09:00');
-    expect(hoursOfDay(forecast, '2026-12-31')).toHaveLength(24);
-  });
-
-  it('charts the next 24 hours for today', () => {
-    const hours = chartHours(forecast, '2026-12-30');
-    expect(hours).toHaveLength(24);
-    expect(hours.at(-1)?.time).toBe('2026-12-31T08:00');
-  });
-
-  it('copes with gaps in the data', () => {
+describe('toForecast', () => {
+  it('leaves out a day with missing numbers', () => {
     const response = forecastResponse();
-    response.hourly.precipitation_probability[0] = null;
-    expect(toForecast(response).hours[0]?.rainChance).toBe(0);
+    response.daily.temperature_2m_max[1] = null;
+    expect(toForecast(response).days.map((day) => day.date)).not.toContain('2026-12-31');
+    expect(toForecast(response).days).toHaveLength(4);
   });
 });
 
-describe('nextStorm', () => {
-  it('finds a storm later today and ignores one that has passed', () => {
-    const response = forecastResponse();
-    response.hourly.weather_code[7] = 95;
-    expect(nextStorm(toForecast(response))).toBeUndefined();
-    response.hourly.weather_code[17] = 95;
-    expect(nextStorm(toForecast(response))?.time).toBe('2026-12-30T17:00');
+describe('findProvinces', () => {
+  const names = (search: string) => findProvinces(search).map((province) => province.name);
+
+  it('matches any word, short names and missing hyphens', () => {
+    expect(names('Mpumalanga')).toEqual(['Mpumalanga']);
+    expect(names('cape')).toEqual(['Eastern Cape', 'Northern Cape', 'Western Cape']);
+    expect(names('kwazulu natal')).toEqual(['KwaZulu-Natal']);
+    expect(names('KZN')).toEqual(['KwaZulu-Natal']);
+    expect(names('Mamelodi')).toEqual([]);
   });
 });

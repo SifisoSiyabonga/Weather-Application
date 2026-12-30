@@ -8,11 +8,7 @@
   --line: light-dark(#cbd7e0, #2b3d4c);
   --accent: light-dark(#14507f, #8cc4ee);
   --on-accent: light-dark(#ffffff, #0c1620);
-  --heat: light-dark(#c2570c, #dd7a35);
   --rain: light-dark(#2a78d6, #3987e5);
-  --good: light-dark(#17683a, #7bd49d);
-  --maybe: light-dark(#8a5200, #f0bd62);
-  --no: light-dark(#a3312a, #f39a90);
   font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   line-height: 1.45;
   color: var(--ink);
@@ -34,17 +30,19 @@ button:disabled { cursor: progress; opacity: 0.7; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.top, main, footer { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+header, main, footer { width: min(100% - 2rem, 30rem); margin-inline: auto; }
 
-/* Top bar */
-.top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.75rem; align-items: center; padding-block: 1rem; }
-.brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; margin-right: 0.75rem; }
-.top button, .saved button, .problem button {
-  min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--panel); font-weight: 600;
-}
-.top button:hover, .saved button:hover { border-color: var(--accent); }
-.settings { display: flex; gap: 0.5rem; }
-.search { position: relative; }
+/* Top bar and search */
+header { display: flex; align-items: center; gap: 0.5rem; padding-block: 1rem 0.75rem; }
+.brand { margin-right: auto; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
+.install, .icon-button, .problem button { min-height: 2.75rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--panel); font-weight: 600; }
+.install, .problem button { padding: 0 0.9rem; }
+.install:hover, .icon-button:hover, .problem button:hover { border-color: var(--accent); }
+.icon-button { flex: none; display: grid; place-items: center; width: 2.75rem; padding: 0; }
+.icon-button svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.locate { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.find { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.search { position: relative; flex: 1; min-width: 0; }
 .search input { width: 100%; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--panel); font-size: 1rem; }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .search-list, .search-message:not(:empty) {
@@ -56,38 +54,22 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .search-list li[aria-selected='true'] { background: var(--raised); }
 .search-list span { color: var(--muted); font-size: 0.875rem; }
 
-.saved { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.25rem; margin: -0.25rem -0.25rem 0.75rem; }
-.saved button { flex: none; }
-.saved button[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-/* Page grid */
-.dashboard { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
-.dashboard > * { grid-column: span 7; }
-.dashboard > .planner, .dashboard > .week { grid-column: span 5; }
-.dashboard > .notice, .dashboard > .details { grid-column: 1 / -1; }
-.planner, .hourly, .week, .details, .problem { padding: 1.25rem; border-radius: 1rem; background: var(--panel); }
-h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
-.hint { color: var(--muted); font-size: 0.875rem; }
 .notice { padding: 0.8rem 1rem; margin-bottom: 0.75rem; border-radius: 0.6rem; background: var(--raised); }
-.dashboard > .notice { margin: 0; }
 
 /* The sky: its colour is the weather */
-.now { --sky: #14507f; display: flex; flex-direction: column; padding: 1.5rem; border-radius: 1rem; background: var(--sky); color: #fff; }
+.now { --sky: #14507f; padding: 1.5rem; margin-bottom: 0.75rem; border-radius: 1rem; background: var(--sky); color: #fff; }
 .now[data-sky='clear'] { --sky: #0b62a4; }
 .now[data-sky='cloudy'] { --sky: #465c6e; }
 .now[data-sky='wet'] { --sky: #2c5266; }
 .now[data-sky='storm'] { --sky: #39345a; }
 .now[data-sky='night'] { --sky: #16264a; }
-.now :focus-visible { outline-color: #fff; }
-.now-place { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .now h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.save { flex: none; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 0.6rem; background: none; font-weight: 600; }
-.save[aria-pressed='true'] { background: #fff; color: var(--sky); }
-.now-reading { display: flex; align-items: center; justify-content: space-between; margin-block: auto; padding-block: 0.75rem; }
-.now-temperature { font-size: clamp(5.5rem, 13vw, 8.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
+.now-reading { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem; }
+.now-temperature { font-size: 6.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
 .now-summary { font-size: 1.125rem; }
-.now-alert { margin-top: 0.6rem; padding: 0.55rem 0.8rem; border-radius: 0.5rem; background: #ffd166; color: #2b2000; font-weight: 600; }
-.now-time { margin-top: 0.6rem; font-size: 0.875rem; }
+.now dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.3); }
+.now dd { font-size: 1.25rem; font-weight: 700; }
 
 /* Icons */
 .weather-icon { flex: none; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -104,83 +86,31 @@ h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
 .now .icon-rain, .now .icon-snow { stroke: #a9d6ff; }
 .now .icon-fog { stroke: #e6eef4; }
 
-/* Planner */
-.planner { display: flex; flex-direction: column; }
-.planner ul { display: grid; flex: 1; margin-top: 0.5rem; }
-.planner li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 0.1rem 1rem; padding-block: 0.9rem; border-top: 1px solid var(--line); }
-.planner li:first-child { border-top: 0; }
-.planner h3 { grid-area: 1 / 1; font-size: 1.25rem; letter-spacing: -0.01em; }
-.planner li p { grid-column: 1 / -1; color: var(--muted); }
-.verdict { grid-area: 1 / 2; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
-.verdict svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-[data-verdict='good'] .verdict { color: var(--good); }
-[data-verdict='maybe'] .verdict { color: var(--maybe); }
-[data-verdict='no'] .verdict { color: var(--no); }
-
-/* Hourly */
-.hourly-reading { min-height: 1.5em; color: var(--muted); }
-.plots { position: relative; margin-top: 1rem; border-radius: 0.25rem; cursor: crosshair; touch-action: pan-y; }
-.plots h3 { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
-.plot { position: relative; border-bottom: 1px solid var(--line); }
-.plot-temperature { height: 8.5rem; margin-block: 1.25rem 1.5rem; }
-.plot-temperature svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.plot-temperature path { fill: none; stroke: var(--heat); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.plot-label { position: absolute; transform: translate(-50%, calc(-100% - 0.35rem)); font-size: 0.875rem; font-weight: 700; }
-.plot-label[data-below] { transform: translate(-50%, 0.35rem); }
-.plot-dot { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid var(--panel); border-radius: 50%; background: var(--heat); }
-.plot-rain { display: flex; align-items: end; gap: 2px; height: 4.5rem; margin-top: 0.4rem; }
-.plot-rain > span { flex: 1; border-radius: 4px 4px 0 0; background: var(--rain); }
-.plot-rain > span[data-picked] { background: var(--accent); }
-.plot-rain p { position: absolute; inset: auto 0 1.2rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
-.plot-hours { position: relative; height: 1.6rem; font-size: 0.8125rem; color: var(--muted); }
-.plot-hours span { position: absolute; top: 0.35rem; transform: translateX(-50%); }
-.plot-hours span:first-child { transform: translateX(-0.5rem); }
-.crosshair { position: absolute; inset-block: 1.25rem 1.6rem; width: 1px; background: var(--muted); pointer-events: none; }
-details { margin-top: 0.75rem; }
-summary { padding-block: 0.6rem; color: var(--accent); font-weight: 600; cursor: pointer; }
-.table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
-th, td { padding: 0.45rem 0.75rem 0.45rem 0; border-top: 1px solid var(--line); text-align: left; }
-thead th { border-top: 0; color: var(--muted); font-weight: 600; }
-
-/* Week */
-.week { display: flex; flex-direction: column; }
-.week ul { display: grid; flex: 1; margin: 0.6rem -0.6rem -0.6rem; }
-.week button {
-  display: grid; grid-template-columns: 3.4rem 2rem 2.8rem 2.2rem minmax(1.5rem, 1fr) 2.2rem; align-items: center; gap: 0.4rem;
-  width: 100%; height: 100%; min-height: 3rem; padding: 0.25rem 0.6rem; border: 0; border-radius: 0.6rem; background: none; text-align: left; font-variant-numeric: tabular-nums;
-}
-.week button:hover, .week button[aria-pressed='true'] { background: var(--raised); }
-.week button[aria-pressed='true'] .week-day { font-weight: 800; }
+/* Five days */
+.week, .problem { padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--panel); }
+h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
+.week li { display: grid; grid-template-columns: 6rem 2rem minmax(0, 1fr) 2.2rem 2.2rem; align-items: center; gap: 0.5rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.week li:first-child { border-top: 0; }
 .week-day { font-weight: 600; }
-.week-rain, .week-min { color: var(--muted); text-align: right; }
+.week-text { color: var(--muted); font-size: 0.875rem; }
 .week-max { font-weight: 700; text-align: right; }
-.week-range { position: relative; height: 6px; border-radius: 3px; background: var(--line); }
-.week-range span { position: absolute; inset-block: 0; border-radius: 3px; background: var(--heat); }
-
-/* Details */
-.details dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin-top: 0.9rem; }
-.details dt { color: var(--muted); font-size: 0.875rem; }
-.details dd strong { display: block; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
-.details dd span { font-size: 0.875rem; color: var(--muted); }
+.week-min { color: var(--muted); text-align: right; }
 
 .loading { height: 24rem; border-radius: 1rem; background: var(--raised); animation: breathe 1.4s ease-in-out infinite alternate; }
 @keyframes breathe { to { opacity: 0.55; } }
-.problem { display: grid; justify-items: start; gap: 0.75rem; padding-block: 2rem; }
+.problem { display: grid; justify-items: start; gap: 0.75rem; }
 .problem h1 { font-size: 1.5rem; line-height: 1.2; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 2rem; padding-block: 1.5rem 2rem; color: var(--muted); font-size: 0.875rem; }
+footer { padding-block: 1.25rem 2rem; color: var(--muted); font-size: 0.875rem; }
 
-@media (max-width: 56rem) {
-  .dashboard > *, .dashboard > .planner, .dashboard > .week { grid-column: 1 / -1; }
-  .details dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .now-reading { padding-block: 1.25rem; }
+@media (max-width: 30rem) {
+  .week { padding-inline: 1rem; }
+  .week li { grid-template-columns: 5.4rem 1.9rem minmax(0, 1fr) 2.1rem 2.1rem; gap: 0.35rem; }
 }
-@media (max-width: 44rem) {
-  .top { grid-template-columns: minmax(0, 1fr) auto; }
-  .search { grid-column: 1 / -1; grid-row: 2; }
-  .locate { grid-column: 1 / -1; grid-row: 3; }
-  .details dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Very narrow phones: the icon says it, and screen readers still get the words. */
+@media (max-width: 22rem) {
+  .week li { grid-template-columns: 1fr 1.9rem 2.1rem 2.1rem; }
+  .week-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .loading { animation: none; }
